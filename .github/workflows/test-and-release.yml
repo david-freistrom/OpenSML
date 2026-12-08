@@ -107,10 +107,8 @@ jobs:
       - name: Extract the version from the tag
         id: extract_release
         run: |
-          VERSION="${{ github.ref }}"
-          VERSION=${VERSION##*/}
-          VERSION=${VERSION##*v}
-          echo "VERSION=$VERSION" >> "$GITHUB_OUTPUT"
+          VERSION="${GITHUB_REF_NAME#v}"
+          printf 'VERSION=%s\n' "$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Install Dependencies
         run: npm ci
