@@ -18,6 +18,9 @@ $ npm install open-sml --save
 
 ## Developing
 
+Use Node.js 24 for development installs with `engine-strict` enabled and for
+release tooling. The library itself supports Node.js 16 and newer.
+
 ```
 OpenSML$ npm install
 OpenSML$ npm run lint
