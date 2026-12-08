@@ -4,7 +4,7 @@
 [![Downloads](https://img.shields.io/npm/dm/open-sml.svg)](https://www.npmjs.com/package/open-sml)
 ![Test and Release](https://github.com/david-freistrom/OpenSML/workflows/Test%20and%20Release/badge.svg)
 
-Smart Message Language (v. 1.0.3 ) Implementation with Node.js 4.x+
+Smart Message Language (v. 1.0.3 ) Implementation with Node.js 16+
 
 ## Install
 
@@ -18,10 +18,14 @@ $ npm install open-sml --save
 
 ## Developing
 
+Use Node.js 24 for development installs with `engine-strict` enabled and for
+release tooling. The library itself supports Node.js 16 and newer.
+
 ```
 OpenSML$ npm install
-OpenSML$ grunt build
-OpenSML$ grunt test
+OpenSML$ npm run lint
+OpenSML$ npm test
+OpenSML$ npm run coverage
 
 ```
 
