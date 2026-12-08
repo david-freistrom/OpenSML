@@ -125,16 +125,17 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           IS_PRERELEASE: ${{ contains(steps.extract_release.outputs.VERSION, '-') }}
+          RELEASE_VERSION: ${{ steps.extract_release.outputs.VERSION }}
         run: |
           git show -s --format=%b > release-notes.txt
 
           if [ "$IS_PRERELEASE" = "true" ]; then
             gh release create "${GITHUB_REF_NAME}" \
-              --title "Release v${{ steps.extract_release.outputs.VERSION }}" \
+              --title "Release v${RELEASE_VERSION}" \
               --notes-file release-notes.txt \
               --prerelease
           else
             gh release create "${GITHUB_REF_NAME}" \
-              --title "Release v${{ steps.extract_release.outputs.VERSION }}" \
+              --title "Release v${RELEASE_VERSION}" \
               --notes-file release-notes.txt
           fi
